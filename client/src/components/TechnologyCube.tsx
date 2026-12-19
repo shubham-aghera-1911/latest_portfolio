@@ -87,14 +87,6 @@ export default function TechnologyCube() {
       cube.add(new THREE.LineSegments(eGeoA, eMatA), new THREE.LineSegments(eGeoB, eMatB))
       disposables.push(eGeoA, eGeoB, eMatA, eMatB)
 
-      // soft contact shadow (radial-gradient texture on a ground plane)
-      const sc = document.createElement('canvas'); sc.width = sc.height = 64
-      const sg = sc.getContext('2d')!; const rg = sg.createRadialGradient(32, 32, 0, 32, 32, 32)
-      rg.addColorStop(0, 'rgba(139,92,246,.55)'); rg.addColorStop(1, 'rgba(139,92,246,0)'); sg.fillStyle = rg; sg.fillRect(0, 0, 64, 64)
-      const shTex = new THREE.CanvasTexture(sc)
-      const shGeo = new THREE.PlaneGeometry(2.4, 2.4)
-      const shMat = new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false })
-      const shadow = new THREE.Mesh(shGeo, shMat); shadow.rotation.x = -Math.PI / 2; shadow.position.y = -1.55; scene.add(shadow)
 
       // ---- layout / scroll sync ----
       let size = 160
@@ -163,7 +155,6 @@ export default function TechnologyCube() {
         cube.position.y = Math.sin(now / 1500) * 0.07
         cube.position.z = pulse * 0.3
         cube.scale.setScalar(1 + pulse * 0.1)
-        shadow.scale.setScalar(1 - pulse * 0.15)
         renderer.render(scene, camera)
       }
 
@@ -177,7 +168,6 @@ export default function TechnologyCube() {
         window.removeEventListener('resize', resize)
         boxGeo.dispose(); mats.forEach((m) => m.dispose()); textures.forEach((t) => t.dispose())
         disposables.forEach((d) => d.dispose())
-        shGeo.dispose(); shMat.dispose(); shTex.dispose()
         envTex?.dispose(); pmrem?.dispose()
         renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove()
       }
