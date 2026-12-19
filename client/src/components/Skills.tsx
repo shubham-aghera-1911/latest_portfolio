@@ -3,7 +3,7 @@ import { Code2, Database, Layout, Server, Sparkles, Wrench } from 'lucide-react'
 import { skillGroups } from '../data/portfolio'
 import { isCoarsePointer, prefersReducedMotion } from '../lib/gpu'
 import SectionHead from './SectionHead'
-import Reveal from './Reveal'
+import { useSlider } from '../hooks/useSlider'
 
 const icons = { code: Code2, layout: Layout, server: Server, database: Database, wrench: Wrench, sparkles: Sparkles }
 
@@ -30,11 +30,17 @@ function Group({ g }: { g: (typeof skillGroups)[number] }) {
 }
 
 export default function Skills() {
+  const { section, track, bar } = useSlider('h', 'stack')
   return (
-    <section id="skills" className="section" aria-labelledby="skills-title">
-      <div className="wrap">
-        <SectionHead id="skills" title="My toolkit." />
-        <div className="skills-grid">{skillGroups.map((g, i) => <Reveal key={g.id} delay={(i % 3) * 0.07}><Group g={g} /></Reveal>)}</div>
+    <section id="skills" ref={section} className="section hs hs-skills" data-mode="swipe" aria-labelledby="skills-title">
+      <div className="hs-sticky">
+        <div className="wrap"><SectionHead id="skills" title="My toolkit." /></div>
+        <div className="hs-viewport">
+          <div ref={track} className="hs-track">
+            {skillGroups.map((g) => <div key={g.id} className="hs-item"><Group g={g} /></div>)}
+          </div>
+        </div>
+        <div className="hs-progress" aria-hidden="true"><span>Keep scrolling</span><div><i ref={bar} /></div></div>
       </div>
     </section>
   )

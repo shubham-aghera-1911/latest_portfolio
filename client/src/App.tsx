@@ -17,8 +17,22 @@ const CurrentlyExploring = lazy(() => import('./components/CurrentlyExploring'))
 const Contact = lazy(() => import('./components/Contact'))
 const TechnologyCube = lazy(() => import('./components/TechnologyCube'))
 
+// The cube is desktop/tablet only: it is not mounted at all on phones.
+const useIsDesktop = () => {
+  const q = '(min-width: 768px)'
+  const [v, setV] = useState(() => window.matchMedia(q).matches)
+  useEffect(() => {
+    const m = window.matchMedia(q)
+    const on = () => setV(m.matches)
+    m.addEventListener('change', on)
+    return () => m.removeEventListener('change', on)
+  }, [])
+  return v
+}
+
 export default function App() {
   const [ready, setReady] = useState(false)
+  const isDesktop = useIsDesktop()
   useEffect(() => initScroll(prefersReducedMotion()), [])
   useEffect(() => { const t = setTimeout(() => setReady(true), 6000); return () => clearTimeout(t) }, []) // never block on a slow GPU init
   return (
@@ -28,7 +42,7 @@ export default function App() {
       <CustomCursor />
       <Navbar />
       <SectionTraveller />
-      <Suspense fallback={null}><TechnologyCube /></Suspense>
+      {isDesktop && <Suspense fallback={null}><TechnologyCube /></Suspense>}
       <main>
         <Hero onReady={() => setReady(true)} />
         <About />

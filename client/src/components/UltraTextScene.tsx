@@ -54,10 +54,11 @@ export default function UltraTextScene({ scrollTarget, onMode, onReady }: Props)
         scene.add(new THREE.AmbientLight(0xffffff, 0.55))
         const sun = new THREE.DirectionalLight(0xffffff, 2.4); sun.position.set(3, 4, 6); scene.add(sun)
         const violet = new THREE.PointLight(0x8b5cf6, 70, 24); violet.position.set(-5, 2, 3); scene.add(violet)
-        const cyan = new THREE.PointLight(0x00d4ff, 55, 24); cyan.position.set(5, -2, 3); scene.add(cyan)
-        const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1, 0.3, small ? 96 : 180, small ? 16 : 28), new THREE.MeshStandardMaterial({ color: 0x8b5cf6, roughness: 0.22, metalness: 0.55 }))
-        const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0x00d4ff, wireframe: true, transparent: true, opacity: 0.38 }))
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.012, 8, 160), new THREE.MeshBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.7 }))
+        const cyan = new THREE.PointLight(0x22d3ee, 55, 24); cyan.position.set(5, -2, 3); scene.add(cyan)
+        const pink = new THREE.PointLight(0xff4fd8, 40, 24); pink.position.set(0, 3, -2); scene.add(pink)
+        const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1, 0.3, small ? 96 : 180, small ? 16 : 28), new THREE.MeshStandardMaterial({ color: 0x6d3bff, roughness: 0.22, metalness: 0.55 }))
+        const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0x22d3ee, wireframe: true, transparent: true, opacity: 0.38 }))
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.012, 8, 160), new THREE.MeshBasicMaterial({ color: 0xff4fd8, transparent: true, opacity: 0.7 }))
         deco.add(knot, ico, ring)
         const SHARDS = small ? 18 : 46
         const shardGeo = new THREE.OctahedronGeometry(0.09)
@@ -125,10 +126,10 @@ export default function UltraTextScene({ scrollTarget, onMode, onReady }: Props)
         const build = async () => {
           const id = ++buildId
           root.visible = false // hidden until laid out, so unscaled text never flashes
-          const word = portrait ? 'SHU\nBHAM' : profile.heroWord
+          const word = profile.heroWord // always one line, scaled to fit the screen width
           const slices = isSmallScreen() ? 6 : 11
           const gap = 0.05
-          const common = { renderer, pixelsPerUnit: 100, textDepth: 0, anchor: 'center' as const, tone: { backdrop: '#050505' }, extraGlyphs: GLYPHS }
+          const common = { renderer, pixelsPerUnit: 100, textDepth: 0, anchor: 'center' as const, tone: { backdrop: '#090618' }, extraGlyphs: GLYPHS }
           const css = (color: string) => ({
             fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: portrait ? 230 : 210,
             lineHeight: 0.92, letterSpacing: '-0.02em', textAlign: 'center' as const, whiteSpace: 'pre', color,
@@ -161,7 +162,7 @@ export default function UltraTextScene({ scrollTarget, onMode, onReady }: Props)
           }
           // Tagline: one Ultra Text per word, laid out in rows (more robust than one long run with spaces).
           const rows = portrait ? [['BUILDING', 'IDEAS'], ['INTO', 'REALITY.']] : [['BUILDING', 'IDEAS', 'INTO', 'REALITY.']]
-          const tagCss = { fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: portrait ? 230 : 210, letterSpacing: '0.12em', color: '#92929b', lineHeight: 0.92, whiteSpace: 'nowrap' }
+          const tagCss = { fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: portrait ? 230 : 210, letterSpacing: '0.12em', color: '#9ba0c0', lineHeight: 0.92, whiteSpace: 'nowrap' }
           const tag = new THREE.Group()
           const words: InstanceType<typeof Text>[] = []
           const gapX = 1.1, rowH = 2.6

@@ -20,7 +20,7 @@ function faceTexture(f: (typeof FACES)[number], maxAniso: number) {
   const S = 256
   const cv = document.createElement('canvas'); cv.width = cv.height = S
   const g = cv.getContext('2d')!
-  const bg = g.createLinearGradient(0, 0, S, S); bg.addColorStop(0, '#171722'); bg.addColorStop(1, '#07070b')
+  const bg = g.createLinearGradient(0, 0, S, S); bg.addColorStop(0, '#1b1540'); bg.addColorStop(1, '#0a0719')
   g.fillStyle = bg; g.fillRect(0, 0, S, S)
   g.strokeStyle = f.c + '77'; g.lineWidth = 3; g.beginPath(); g.roundRect(14, 14, S - 28, S - 28, 18); g.stroke()
   g.save(); g.translate(S / 2, 104); f.draw(g, f.c); g.restore()
@@ -66,7 +66,7 @@ export default function TechnologyCube() {
       scene.add(new THREE.AmbientLight(0xffffff, 0.7))
       const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3, 4, 5); scene.add(key)
       const pv = new THREE.PointLight(0x8b5cf6, 28, 14); pv.position.set(-3, 1.5, 3); scene.add(pv)
-      const pc = new THREE.PointLight(0x00d4ff, 24, 14); pc.position.set(3, -1.5, 3); scene.add(pc)
+      const pc = new THREE.PointLight(0x22d3ee, 24, 14); pc.position.set(3, -1.5, 3); scene.add(pc)
 
       const textures = FACES.map((f) => faceTexture(f, renderer.capabilities.getMaxAnisotropy()))
       const mats = textures.map((map) => new THREE.MeshStandardMaterial({ map, emissiveMap: map, emissive: 0xffffff, emissiveIntensity: 0.45, metalness: 0.55, roughness: 0.38, envMapIntensity: 0.7 }))
@@ -82,8 +82,8 @@ export default function TechnologyCube() {
       }
       const eGeoA = new THREE.EdgesGeometry(new THREE.BoxGeometry(1.42, 1.42, 1.42))
       const eGeoB = new THREE.EdgesGeometry(new THREE.BoxGeometry(1.58, 1.58, 1.58))
-      const eMatA = new THREE.LineBasicMaterial({ color: 0x00d4ff, transparent: true, opacity: 0.9 })
-      const eMatB = new THREE.LineBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.75 })
+      const eMatA = new THREE.LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.9 })
+      const eMatB = new THREE.LineBasicMaterial({ color: 0xff4fd8, transparent: true, opacity: 0.75 })
       cube.add(new THREE.LineSegments(eGeoA, eMatA), new THREE.LineSegments(eGeoB, eMatB))
       disposables.push(eGeoA, eGeoB, eMatA, eMatB)
 

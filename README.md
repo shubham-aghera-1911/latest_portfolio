@@ -1,6 +1,6 @@
 # Shubham — 3D Developer Portfolio (Ultra Text)
 
-React + TypeScript + Vite client, Express + TypeScript API.
+React + TypeScript + Vite (frontend only; the contact form posts directly to Web3Forms).
 The hero is rendered with the real
 [Ultra Text](https://github.com/camilleroux/ultra-text) library (`ultra-text@1.6.0`, Three.js `0.187.0`).
 
@@ -21,8 +21,8 @@ The hero is rendered with the real
 ## Quick start
 ```bash
 npm install
-cp .env.example server/.env   # fill SMTP values, or set MAIL_DRY_RUN=true
-npm run dev                   # client :5173, API :5050 (Vite proxies /api)
+# put your key in client/.env:  VITE_WEB3FORMS_KEY=your_key
+npm run dev      # http://localhost:5173
 ```
 Node 18+.
 
@@ -33,22 +33,16 @@ Edit `client/src/data/portfolio.ts`: name, copy, skills, projects, timeline, sta
 - Thumbnails: `thumbnail: '/projects/name.jpg'` (file in `client/public/projects/`), otherwise a generated placeholder.
 - Replace `https://your-site.vercel.app` in `client/index.html`, `public/robots.txt`, `public/sitemap.xml`. Add an `og.png` (1200×630) for platforms that ignore SVG previews.
 
-## Contact backend
-`POST /api/contact`: zod validation, helmet, CORS allow-list, 16 kb body limit, 5 messages / 15 min / IP, 120 req/min global.
-Spam: hidden honeypot, minimum fill time (2.5 s), max 3 links. Bots get a fake success and nothing is sent.
-Configure SMTP in `server/.env`. Without it the API returns 503 and the form shows a friendly error.
-`MAIL_DRY_RUN=true` logs messages instead of sending (local testing only).
+## Contact form
+Submits straight from the browser to Web3Forms (`VITE_WEB3FORMS_KEY`). Spam: hidden honeypot, minimum fill time (2.5 s), max 3 links. Bots get a fake success and nothing is sent. Without the key the form shows a friendly error.
 
 ## Build
 ```bash
-npm run build   # client -> client/dist, server -> server/dist
-npm run start   # node server/dist/server.js
+npm run build   # -> client/dist
 ```
 
-## Deploy
-**Frontend (Vercel):** Root Directory `client`, build `npm run build`, output `dist`. Set `VITE_API_URL` to the API URL (no trailing slash).
-**Backend (Render/Railway/Fly):** root `server`, build `npm install && npm run build`, start `npm start`. Set the variables from `.env.example`; `CLIENT_ORIGIN` = your Vercel domain(s), comma-separated.
-Use an SMTP provider (Resend, Brevo, Mailgun, Gmail app password).
+## Deploy (Vercel)
+Root Directory `client`, build `npm run build`, output `dist`. Add environment variable `VITE_WEB3FORMS_KEY`, then redeploy.
 
 ## Testing checklist
 - [ ] `npm run build` passes.
@@ -57,6 +51,6 @@ Use an SMTP provider (Resend, Brevo, Mailgun, Gmail app password).
 - [ ] OS "reduce motion": no idle animation, smooth scroll or custom cursor.
 - [ ] Widths 360/390/768/1024/1440/1920: no horizontal scroll; mobile menu works, Esc closes it.
 - [ ] Keyboard: skip link, nav, form and project links reachable with visible focus.
-- [ ] Contact: client errors, server errors, success; 6th message in 15 min returns 429.
+- [ ] Contact: client errors, success email arrives.
 - [ ] No console errors; every configured link opens.
 - [ ] Lighthouse (mobile): performance, accessibility, SEO.

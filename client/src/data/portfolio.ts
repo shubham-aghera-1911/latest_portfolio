@@ -94,7 +94,7 @@ export const projects: Project[] = [
     liveUrl: '',
     status: 'unspecified',
     featured: true,
-    accent: '#00D4FF',
+    accent: '#22D3EE',
   },
   {
     id: 'traceai',
@@ -108,7 +108,7 @@ export const projects: Project[] = [
     status: 'in-development',
     statusNote: 'Experimental — still being built.',
     featured: true,
-    accent: '#8B5CF6',
+    accent: '#FF4FD8',
   },
   {
     id: 'freelanceos',
@@ -122,7 +122,7 @@ export const projects: Project[] = [
     status: 'concept',
     statusNote: 'Concept stage. Update this once implementation begins.',
     featured: true,
-    accent: '#00D4FF',
+    accent: '#FFB86B',
   },
 ]
 

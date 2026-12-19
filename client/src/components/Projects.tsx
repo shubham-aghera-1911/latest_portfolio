@@ -3,7 +3,7 @@ import { ArrowUpRight, Github } from 'lucide-react'
 import { projects, type Project } from '../data/portfolio'
 import { isCoarsePointer, prefersReducedMotion } from '../lib/gpu'
 import SectionHead from './SectionHead'
-import Reveal from './Reveal'
+import { useSlider } from '../hooks/useSlider'
 
 const statusLabel = { completed: 'Completed', 'in-development': 'In development', concept: 'Concept', unspecified: '' }
 
@@ -33,7 +33,7 @@ function Card({ p, index }: { p: Project; index: number }) {
   }
   const leave = () => { ref.current?.style.setProperty('--ry', '0deg'); ref.current?.style.setProperty('--rx', '0deg') }
   return (
-    <Reveal>
+    <>
       <article className={`project ${index % 2 ? 'is-flip' : ''}`}>
         <div ref={ref} className="project-media" onPointerMove={move} onPointerLeave={leave} data-cursor><Art p={p} /></div>
         <div className="project-body">
@@ -54,16 +54,22 @@ function Card({ p, index }: { p: Project; index: number }) {
           </div>
         </div>
       </article>
-    </Reveal>
+    </>
   )
 }
 
 export default function Projects() {
+  const { section, track, bar } = useSlider('v', 'swipe')
   return (
-    <section id="projects" className="section" aria-labelledby="projects-title">
-      <div className="wrap">
-        <SectionHead id="projects" title="Selected work." />
-        <div className="projects">{projects.filter((p) => p.featured).map((p, i) => <Card key={p.id} p={p} index={i} />)}</div>
+    <section id="projects" ref={section} className="section hs hs-projects" data-mode="swipe" aria-labelledby="projects-title">
+      <div className="hs-sticky">
+        <div className="wrap"><SectionHead id="projects" title="Selected work." /></div>
+        <div className="hs-viewport">
+          <div ref={track} className="hs-track">
+            {projects.filter((p) => p.featured).map((p, i) => <div key={p.id} className="hs-item"><Card p={p} index={i} /></div>)}
+          </div>
+        </div>
+        <div className="hs-progress" aria-hidden="true"><span>Keep scrolling</span><div><i ref={bar} /></div></div>
       </div>
     </section>
   )
